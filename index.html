@@ -357,6 +357,8 @@ const SUPABASE_KEY = "sb_publishable_HgkyDlhQ5bQE5QZw39_tbA_zykH2qdq";
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.getElementById("yr").textContent = new Date().getFullYear();
 function thumb(id){ return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg"; }
+// tries each thumbnail size in turn; YouTube returns a 120px grey image when one is missing
+function setThumb(im, id, list){ let k = 0; function next(){ if (k < list.length) im.src = "https://i.ytimg.com/vi/" + id + "/" + list[k++] + ".jpg"; } im.onload = function(){ if (im.naturalWidth <= 120) next(); }; im.onerror = next; next(); }
 const playIcon = '<span><svg viewBox="0 0 24 24" fill="#0B0B0C" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>';
 
 // lightbox
@@ -386,7 +388,7 @@ function render(f){
     const c = document.createElement("button"); c.type = "button"; c.className = "card";
     c.setAttribute("aria-label", (w.id || w.vimeo ? "Play " : "") + w.title);
     const t = document.createElement("div"); t.className = "thumb";
-    if (w.id || w.thumb) { const im = document.createElement("img"); im.src = w.thumb || thumb(w.id); im.alt = ""; im.loading = "lazy"; t.appendChild(im); }
+    if (w.id || w.thumb) { const im = document.createElement("img"); if (w.thumb) im.src = w.thumb; else setThumb(im, w.id, ["maxresdefault", "hq720", "sddefault", "hqdefault", "0"]); im.alt = ""; im.loading = "lazy"; t.appendChild(im); }
     else { const ph = document.createElement("div"); ph.className = "ph"; ph.textContent = w.vimeo ? "Play video" : "Add a YouTube or Vimeo video"; t.appendChild(ph); }
     const m = document.createElement("div"); m.className = "mini"; m.innerHTML = playIcon; t.appendChild(m);
     const tag = document.createElement("p"); tag.className = "tag"; tag.textContent = w.label;
@@ -409,8 +411,7 @@ document.querySelectorAll(".filters button").forEach(function(b){
 const reelRow = document.getElementById("reelRow");
 REELS.forEach(function(r){
   const c = document.createElement("button"); c.type = "button"; c.className = "rcard"; c.setAttribute("aria-label", "Play " + r.title);
-  const im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; im.src = "https://i.ytimg.com/vi/" + r.id + "/oardefault.jpg";
-  im.onerror = function(){ im.onerror = null; im.src = thumb(r.id); };
+  const im = document.createElement("img"); im.alt = ""; im.loading = "lazy"; setThumb(im, r.id, ["oardefault", "hq720", "maxresdefault", "hqdefault", "0"]);
   const m = document.createElement("div"); m.className = "mini"; m.innerHTML = playIcon;
   const cap = document.createElement("div"); cap.className = "rcap";
   const tb = document.createElement("b"); tb.textContent = r.title; const ts = document.createElement("small"); ts.textContent = r.meta; cap.append(tb, ts);
