@@ -204,7 +204,7 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
 <section style="padding-top:0"><div class="wrap rv">
 <button class="reel" type="button" data-reel aria-label="Play showreel">
 <img id="reelImg" alt="" hidden>
-<div class="ph" id="reelPh">Showreel — add your YouTube video ID in the settings at the bottom of this file</div>
+<div class="ph" id="reelPh">Showreel — add your YouTube or Vimeo video in the settings at the bottom of this file</div>
 <div class="ov"><div class="play"><svg viewBox="0 0 24 24" fill="#0B0B0C" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div><span>Play showreel</span></div>
 </button>
 </div></section>
@@ -311,9 +311,12 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
 // ======================= EDIT YOUR CONTENT HERE =======================
 // Showreel: paste only the YouTube video ID, e.g. for youtube.com/watch?v=abc123XYZ use "abc123XYZ"
 const SHOWREEL_ID = "";
+// Or a Vimeo showreel: "VIDEO_ID/HASH" from a link like vimeo.com/123456789/abcdef1234
+const SHOWREEL_VIMEO = "";
 // Your photo: upload photo.jpg to this repository, then set "photo.jpg"
 const PHOTO = "";
-// Your work: type = "youtube", "documentary" or "shorts"; id = YouTube video ID
+// Your work: type = "youtube", "documentary" or "shorts"; id = YouTube video ID,
+// or vimeo = "VIDEO_ID/HASH" (from vimeo.com/VIDEO_ID/HASH); thumb = optional image file for the card
 const WORK = [
   { type: "youtube",     label: "YouTube · Viral",          title: "[Video title]", meta: "[X] views · [Channel name]", id: "" },
   { type: "documentary", label: "Interview · Testimonial",  title: "[Video title]", meta: "[Client] · [Country]",       id: "" },
@@ -334,7 +337,7 @@ const playIcon = '<span><svg viewBox="0 0 24 24" fill="#0B0B0C" aria-hidden="tru
 
 // lightbox
 const lb = document.getElementById("lb"), lbf = document.getElementById("lbf");
-function openVideo(id){ if(!id) return; lbf.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0"; lb.showModal(); }
+function openVideo(id, vimeo){ let src = ""; if (vimeo) { const p = vimeo.split("/"); src = "https://player.vimeo.com/video/" + p[0] + "?autoplay=1" + (p[1] ? "&h=" + p[1] : ""); } else if (id) { src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0"; } if (!src) return; lbf.src = src; lb.showModal(); }
 function closeVideo(){ lbf.src = ""; if (lb.open) lb.close(); }
 document.getElementById("lbx").addEventListener("click", closeVideo);
 lb.addEventListener("click", function(e){ if (e.target === lb) closeVideo(); });
@@ -347,7 +350,7 @@ if (SHOWREEL_ID) {
   document.getElementById("heroBg").style.backgroundImage = "url(" + ri.src + ")";
 }
 document.querySelectorAll("[data-reel]").forEach(function(b){
-  b.addEventListener("click", function(){ if (SHOWREEL_ID) openVideo(SHOWREEL_ID); else document.getElementById("work").scrollIntoView(); });
+  b.addEventListener("click", function(){ if (SHOWREEL_ID || SHOWREEL_VIMEO) openVideo(SHOWREEL_ID, SHOWREEL_VIMEO); else document.getElementById("work").scrollIntoView(); });
 });
 if (PHOTO) { const p = document.getElementById("photo"); p.src = PHOTO; p.hidden = false; document.getElementById("photoPh").hidden = true; }
 
@@ -357,16 +360,16 @@ function render(f){
   grid.innerHTML = "";
   WORK.filter(function(w){ return f === "all" || w.type === f; }).forEach(function(w){
     const c = document.createElement("button"); c.type = "button"; c.className = "card";
-    c.setAttribute("aria-label", (w.id ? "Play " : "") + w.title);
+    c.setAttribute("aria-label", (w.id || w.vimeo ? "Play " : "") + w.title);
     const t = document.createElement("div"); t.className = "thumb";
-    if (w.id) { const im = document.createElement("img"); im.src = thumb(w.id); im.alt = ""; im.loading = "lazy"; t.appendChild(im); }
-    else { const ph = document.createElement("div"); ph.className = "ph"; ph.textContent = "Add a YouTube video ID"; t.appendChild(ph); }
+    if (w.id || w.thumb) { const im = document.createElement("img"); im.src = w.thumb || thumb(w.id); im.alt = ""; im.loading = "lazy"; t.appendChild(im); }
+    else { const ph = document.createElement("div"); ph.className = "ph"; ph.textContent = w.vimeo ? "Play video" : "Add a YouTube or Vimeo video"; t.appendChild(ph); }
     const m = document.createElement("div"); m.className = "mini"; m.innerHTML = playIcon; t.appendChild(m);
     const tag = document.createElement("p"); tag.className = "tag"; tag.textContent = w.label;
     const h = document.createElement("h3"); h.textContent = w.title;
     const me = document.createElement("p"); me.className = "meta"; me.textContent = w.meta;
     c.append(t, tag, h, me);
-    c.addEventListener("click", function(){ openVideo(w.id); });
+    c.addEventListener("click", function(){ openVideo(w.id, w.vimeo); });
     grid.appendChild(c);
   });
 }
