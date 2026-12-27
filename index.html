@@ -214,9 +214,10 @@ dialog::backdrop{background:rgba(0,0,0,.88)}
 <div><p class="eyebrow">Selected work</p><h2 class="disp">Recent edits</h2></div>
 <div class="filters" role="group" aria-label="Filter work">
 <button type="button" data-f="all" aria-pressed="true">All</button>
-<button type="button" data-f="youtube" aria-pressed="false">YouTube</button>
-<button type="button" data-f="documentary" aria-pressed="false">Documentary</button>
-<button type="button" data-f="shorts" aria-pressed="false">Shorts</button>
+<button type="button" data-f="impact" aria-pressed="false">Impact</button>
+<button type="button" data-f="camp" aria-pressed="false">Camps &amp; Events</button>
+<button type="button" data-f="music" aria-pressed="false">Music</button>
+<button type="button" data-f="explainer" aria-pressed="false">Explainer</button>
 </div>
 </div>
 <div class="grid" id="grid"></div>
@@ -315,15 +316,17 @@ const SHOWREEL_ID = "";
 const SHOWREEL_VIMEO = "";
 // Your photo: upload photo.jpg to this repository, then set "photo.jpg"
 const PHOTO = "";
-// Your work: type = "youtube", "documentary" or "shorts"; id = YouTube video ID,
+// Your work: type = "impact", "camp", "music" or "explainer"; id = YouTube video ID,
 // or vimeo = "VIDEO_ID/HASH" (from vimeo.com/VIDEO_ID/HASH); thumb = optional image file for the card
 const WORK = [
-  { type: "youtube",     label: "YouTube · Viral",          title: "[Video title]", meta: "[X] views · [Channel name]", id: "" },
-  { type: "documentary", label: "Interview · Testimonial",  title: "[Video title]", meta: "[Client] · [Country]",       id: "" },
-  { type: "shorts",      label: "Short · Reel",             title: "[Video title]", meta: "[X] views · [Channel name]", id: "" },
-  { type: "documentary", label: "Mini-documentary",         title: "[Video title]", meta: "[Client] · [Country]",       id: "" },
-  { type: "youtube",     label: "YouTube · Long-form",      title: "[Video title]", meta: "[Channel name]",             id: "" },
-  { type: "shorts",      label: "Short · Reel",             title: "[Video title]", meta: "[X] views · [Channel name]", id: "" }
+  {"type":"impact","label":"Impact film","title":"Volunteer Impact: How God's Kingdom Grows in Bangladesh","meta":"Cross Road Bangladesh","id":"aP6ykKpCxNs"},
+  {"type":"music","label":"Event film · Music","title":"Music for Mission 2026 | Cross Road & Hillsong","meta":"Cross Road Bangladesh","id":"Sz1_YgayvxY"},
+  {"type":"camp","label":"Camp film","title":"Cross Road Dhaka Summer Camp 2026","meta":"Cross Road Bangladesh","id":"-ZRowf93bxE"},
+  {"type":"explainer","label":"Explainer","title":"DBS কীভাবে করবেন? | Discovery Bible Study","meta":"Cross Road Bangladesh","id":"hJJ5qHU1AHg"},
+  {"type":"camp","label":"Camp film","title":"Volunteers Camp 2026","meta":"Cross Road Bangladesh","id":"c_ApYytHAeg"},
+  {"type":"music","label":"Camp film · Music","title":"Music Camp 2026 | Music for Mission","meta":"Cross Road & Hillsong","id":"ejy9fAEuics"},
+  {"type":"music","label":"Camp film · Music","title":"Music Camp 2025 | Worship & the Gospel","meta":"Cross Road Bangladesh","id":"PZsQBUbr8uw"},
+  {"type":"camp","label":"Camp film","title":"Volunteer Camp 2021","meta":"Cross Road Bangladesh","id":"rQPrzGTxFKA"}
 ];
 // Supabase (contact form). Publishable key only — never the secret key.
 const SUPABASE_URL = "https://gvbqqirnpodulittfjtb.supabase.co";
